@@ -62,13 +62,11 @@ test('employer application and stage change', async ({ page, browser }) => {
     await peer.goto(page.url())
     const pdf = await PDFDocument.create()
     pdf.addPage()
-    await peer
-      .locator('input[type=file]')
-      .setInputFiles({
-        name: 'cv.pdf',
-        mimeType: 'application/pdf',
-        buffer: Buffer.from(await pdf.save()),
-      })
+    await peer.locator('input[type=file]').setInputFiles({
+      name: 'cv.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from(await pdf.save()),
+    })
     await peer.getByLabel('Cover note').fill('Design portfolio')
     await peer.getByText('Submit application').click()
     await expect(peer.getByText('Application status · applied')).toBeVisible()
@@ -78,7 +76,7 @@ test('employer application and stage change', async ({ page, browser }) => {
       (await page.getByText('Download résumé').getAttribute('href'))!,
     )
     expect(file.ok()).toBeTruthy()
-    await page.getByLabel('Stage', { exact: true }).selectOption('shortlisted')
+    await page.getByRole('combobox', { name: 'Stage', exact: true }).selectOption('shortlisted')
     await page.getByText('Update stage').click()
     await expect(page.getByText('shortlisted · 1')).toBeVisible()
     await peer.reload()
