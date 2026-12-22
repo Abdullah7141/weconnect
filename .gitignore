@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+supabase/.temp/
+.DS_Store
+*.tsbuildinfo
+playwright-report/
+test-results/
+next-env.d.ts
+.phase3/
+.dev3/
+.check3/
+.phase4/
+.final4/
